@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1001 Parábolas Kids – uma história bíblica por dia para seus filhos</title>
+<meta name="description" content="1001 parábolas curtas com versículo, lição, perguntas, missão e oração para crianças de 4 a 10 anos. 10 volumes em PDF + 2 bônus.">
+<meta property="og:title" content="1001 Parábolas Kids – Coleção Completa">
+<meta property="og:description" content="Uma história bíblica por dia para ensinar valores aos seus filhos. 10 volumes + 2 bônus.">
+<meta property="og:image" content="img/capa.webp">
+<!--PIXEL-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--laranja:#F07A2B;--laranja2:#E8601A;--azul:#2F6FD6;--creme:#FFF7EC;--rosa:#FFE6DA;--texto:#3B2A20;--suave:#6E5A4C;--verde:#16A34A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--texto);background:var(--creme);line-height:1.55;font-size:17px}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.12;color:var(--texto)}
+h1{font-size:clamp(32px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(26px,3.8vw,40px);font-weight:800;text-align:center;margin-bottom:14px}
+h3{font-size:22px;font-weight:700}
+.laranja{color:var(--laranja2)}
+.sub{color:var(--suave);font-size:18px}
+.center{text-align:center}
+section{padding:64px 0}
+.tag{display:inline-block;background:#fff;border:2px solid var(--rosa);color:var(--laranja2);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.btn{display:inline-block;background:var(--verde);color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:18px 34px;border-radius:14px;box-shadow:0 8px 22px rgba(22,163,74,.3);animation:pulse 1.6s ease-in-out infinite;text-align:center}
+.btn small{display:block;font-weight:600;font-size:13px;opacity:.9}
+.btn:hover{animation-play-state:paused}
+@keyframes pulse{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(22,163,74,.55)}70%{transform:scale(1.04);box-shadow:0 0 0 16px rgba(22,163,74,0)}100%{transform:scale(1)}}
+/* hero */
+.hero{padding:36px 0 56px;background:radial-gradient(1200px 500px at 70% 0%,#FFE3CC 0%,var(--creme) 60%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.hero p.sub{margin:16px 0 22px}
+.bullets{list-style:none;margin:0 0 26px}
+.bullets li{padding-left:32px;position:relative;margin-bottom:9px;font-weight:600}
+.bullets li:before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--verde);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.seguro{font-size:14px;color:var(--suave);margin-top:12px}
+/* cards */
+.card{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(120,70,30,.08);padding:26px}
+.dor{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.dor .card p{color:var(--suave);margin-top:8px}
+.emoji{font-size:34px}
+/* how */
+.how{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-top:30px}
+.paginas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.paginas img{border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.partes{list-style:none;display:grid;gap:12px}
+.partes li{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 4px 14px rgba(120,70,30,.06)}
+.partes b{color:var(--laranja2)}
+/* gallery */
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.galeria img{border-radius:14px;aspect-ratio:3/2;object-fit:cover}
+/* volumes */
+.vols{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:28px}
+.vols figure{text-align:center;font-size:14px;font-weight:700;color:var(--suave)}
+.vols img{border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);margin-bottom:8px}
+.bonus{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-top:34px;background:linear-gradient(135deg,#EAF2FF,#fff);border:2px dashed #BBD3FA}
+.bonus .capas{display:flex;gap:12px}
+.bonus .capas img{width:150px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.selo{display:inline-block;background:var(--azul);color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+.titulos{columns:2;column-gap:30px;margin-top:22px;list-style:none}
+.titulos li{break-inside:avoid;padding:7px 0;border-bottom:1px dashed #EAD9C9;font-weight:600}
+.titulos li span{color:var(--laranja2);font-weight:800;margin-right:6px}
+/* para quem */
+.quem{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.quem .card{text-align:center}
+/* oferta */
+.oferta{background:linear-gradient(180deg,#FFE9D9,var(--creme))}
+.box{max-width:620px;margin:26px auto 0;background:#fff;border-radius:26px;padding:34px 30px;text-align:center;box-shadow:0 20px 50px rgba(120,70,30,.15);border:3px solid var(--laranja)}
+.box img{margin:0 auto 18px;max-width:420px;width:100%}
+.lista{list-style:none;text-align:left;margin:0 auto 22px;max-width:440px}
+.lista li{padding:8px 0;border-bottom:1px solid #F3E6DA;font-weight:600}
+.lista li:before{content:"✓ ";color:var(--verde);font-weight:800}
+.preco{font-family:"Baloo 2";font-size:64px;font-weight:800;color:var(--texto);line-height:1}
+.preco small{font-size:22px}
+.parc{color:var(--suave);margin:6px 0 20px}
+.pagamentos{font-size:14px;color:var(--suave);margin-top:14px}
+/* garantia */
+.garantia{display:flex;gap:24px;align-items:center;max-width:760px;margin:0 auto}
+.garantia .selo-g{flex:0 0 auto;width:120px;height:120px;border-radius:50%;background:var(--laranja);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Baloo 2";font-weight:800;font-size:40px;line-height:1;box-shadow:0 10px 25px rgba(240,122,43,.35)}
+.garantia .selo-g span{font-size:14px}
+/* faq */
+.faq{max-width:760px;margin:26px auto 0}
+details{background:#fff;border-radius:14px;padding:16px 20px;margin-bottom:12px;box-shadow:0 4px 14px rgba(120,70,30,.06)}
+summary{font-weight:800;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--laranja2);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;color:var(--suave)}
+footer{padding:30px 0 90px;text-align:center;font-size:13px;color:var(--suave)}
+.fixo{display:none}
+@media(max-width:860px){
+ .hero-grid,.how{grid-template-columns:minmax(0,1fr)}
+ .hero-img{order:-1}
+ .hero-img img{max-width:300px!important}
+ .dor,.quem{grid-template-columns:1fr 1fr}
+ .vols{grid-template-columns:repeat(3,1fr)}
+ .galeria{grid-template-columns:1fr 1fr}
+ .bonus{grid-template-columns:1fr;text-align:center}
+ .bonus .capas{justify-content:center}
+ .titulos{columns:1}
+ section{padding:48px 0}
+ .fixo{display:block;position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(255,247,236,.96);box-shadow:0 -6px 18px rgba(0,0,0,.08);z-index:50}
+ .fixo a{display:block;background:var(--verde);color:#fff;text-align:center;font-weight:800;padding:14px;border-radius:12px;text-decoration:none}
+}
+@media(max-width:520px){
+ body{font-size:16px}
+ .dor,.quem{grid-template-columns:1fr}
+ .garantia{flex-direction:column;text-align:center}
+ .bonus .capas img{width:120px}
+ .btn{width:100%;font-size:18px;padding:16px 18px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <span class="tag">Para crianças de 4 a 10 anos</span>
+   <h1>Uma história bíblica por dia para ensinar <span class="laranja">valores de verdade</span> aos seus filhos</h1>
+   <p class="sub">São <b>1001 parábolas curtinhas</b>, com bichinhos fofos que aprendem lições como falar a verdade, obedecer, perdoar e confiar em Deus. Cada uma leva poucos minutos e já vem com versículo, perguntas e oração.</p>
+   <ul class="bullets">
+    <li>10 volumes ilustrados, com 100 parábolas cada</li>
+    <li>Versículo, lição, perguntas, missão e oração em cada história</li>
+    <li>Bônus: Histórias da Bíblia Kids (Antigo e Novo Testamento)</li>
+    <li>PDF para ler no celular, no tablet ou imprimir</li>
+   </ul>
+   <a class="btn" href="#oferta">QUERO A COLEÇÃO COMPLETA<small>acesso imediato no seu e-mail</small></a>
+  </div>
+  <div class="hero-img"><img src="img/capa.webp" alt="Capa do 1001 Parábolas Kids – Coleção completa" width="720" height="960" style="width:100%;max-width:440px;margin:0 auto;border-radius:22px;box-shadow:0 24px 50px rgba(120,70,30,.25)"></div>
+ </div>
+</header>
+
+<section>
+ <div class="wrap">
+  <h2>Você quer ensinar a fé aos seus filhos, mas…</h2>
+  <div class="dor">
+   <div class="card"><div class="emoji">📱</div><h3>As telas falam mais alto</h3><p>Desenho, jogo e vídeo ocupam o dia, e sobra pouco tempo de qualidade em família.</p></div>
+   <div class="card"><div class="emoji">🤔</div><h3>Não sabe por onde começar</h3><p>A Bíblia é grande, e é difícil transformar os ensinamentos em algo que a criança entenda.</p></div>
+   <div class="card"><div class="emoji">⏰</div><h3>A rotina é corrida</h3><p>Você quer um momento de devocional, mas precisa ser simples, curto e pronto para usar.</p></div>
+  </div>
+  <p class="sub center" style="margin-top:28px">O <b>1001 Parábolas Kids</b> resolve isso: é só abrir, ler uma história com seu filho e viver a lição juntos.</p>
+ </div>
+</section>
+
+<section style="background:#fff">
+ <div class="wrap">
+  <h2>Como funciona cada parábola</h2>
+  <p class="sub center">Duas páginas, poucos minutos, uma lição para a vida inteira.</p>
+  <div class="how">
+   <div class="paginas">
+    <img src="img/pagina-historia.jpg" alt="Página de exemplo com a história ilustrada" loading="lazy">
+    <img src="img/pagina-atividades.jpg" alt="Página de exemplo com versículo, lição, perguntas, missão e oração" loading="lazy">
+   </div>
+   <ul class="partes">
+    <li><b>📖 História:</b> um bichinho vive uma situação do dia a dia e aprende uma lição.</li>
+    <li><b>✝ Versículo:</b> o texto bíblico da lição, numa versão fácil para criança.</li>
+    <li><b>★ Lição do dia:</b> a ideia principal em uma frase fácil de lembrar.</li>
+    <li><b>? Vamos conversar:</b> três perguntas para a criança contar o que entendeu.</li>
+    <li><b>✓ Missão Kids:</b> um desafio simples para colocar a lição em prática no mesmo dia.</li>
+    <li><b>♥ Vamos orar:</b> uma oração curtinha para a criança repetir.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Ilustrações que as crianças amam</h2>
+  <p class="sub center">Cada parábola tem um desenho colorido do personagem da história.</p>
+  <div class="galeria">
+   <img src="img/ilustra1.jpg" alt="Ilustração da girafinha Gigi" loading="lazy">
+   <img src="img/ilustra2.jpg" alt="Ilustração do esquilo Nino" loading="lazy">
+   <img src="img/ilustra3.jpg" alt="Ilustração do leãozinho" loading="lazy">
+   <img src="img/ilustra4.jpg" alt="Ilustração do caracol" loading="lazy">
+   <img src="img/ilustra5.jpg" alt="Ilustração da elefantinha" loading="lazy">
+   <img src="img/ilustra6.jpg" alt="Ilustração do pavão" loading="lazy">
+   <img src="img/ilustra7.jpg" alt="Ilustração da corujinha" loading="lazy">
+   <img src="img/ilustra8.jpg" alt="Ilustração das abelhinhas" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section style="background:#fff">
+ <div class="wrap">
+  <h2>O que você recebe</h2>
+  <p class="sub center">10 volumes com 100 parábolas cada: dá para ter uma história nova todos os dias por quase 3 anos.</p>
+  <div class="vols">
+   <figure><img src="img/vol01.jpg" alt="Volume 1" loading="lazy">Volume 1</figure>
+   <figure><img src="img/vol02.jpg" alt="Volume 2" loading="lazy">Volume 2</figure>
+   <figure><img src="img/vol03.jpg" alt="Volume 3" loading="lazy">Volume 3</figure>
+   <figure><img src="img/vol04.jpg" alt="Volume 4" loading="lazy">Volume 4</figure>
+   <figure><img src="img/vol05.jpg" alt="Volume 5" loading="lazy">Volume 5</figure>
+   <figure><img src="img/vol06.jpg" alt="Volume 6" loading="lazy">Volume 6</figure>
+   <figure><img src="img/vol07.jpg" alt="Volume 7" loading="lazy">Volume 7</figure>
+   <figure><img src="img/vol08.jpg" alt="Volume 8" loading="lazy">Volume 8</figure>
+   <figure><img src="img/vol09.jpg" alt="Volume 9" loading="lazy">Volume 9</figure>
+   <figure><img src="img/vol10.jpg" alt="Volume 10" loading="lazy">Volume 10</figure>
+  </div>
+
+  <div class="card bonus">
+   <div class="capas"><img src="img/bonus-at.jpg" alt="Bônus Antigo Testamento" loading="lazy"><img src="img/bonus-nt.jpg" alt="Bônus Novo Testamento" loading="lazy"></div>
+   <div>
+    <span class="selo">BÔNUS INCLUSO</span>
+    <h3>Histórias da Bíblia Kids: Antigo e Novo Testamento</h3>
+    <p class="sub" style="margin-top:8px">Mais de 150 grandes histórias da Bíblia, como a Criação, Noé, Davi e Golias, o nascimento e os milagres de Jesus, contadas para crianças, no mesmo formato com versículo, perguntas e oração.</p>
+   </div>
+  </div>
+
+  <h3 class="center" style="margin-top:44px">Algumas das parábolas que seu filho vai conhecer</h3>
+  <ul class="titulos">
+   <li><span>001</span>Téo, o Coelhinho que Quebrou o Vaso</li>
+   <li><span>002</span>Gigi, a Girafinha que Queria Ser Pequena</li>
+   <li><span>003</span>Nino, o Esquilo que Contava Nozes</li>
+   <li><span>004</span>Pipo, o Patinho que Saiu da Fila</li>
+   <li><span>005</span>Bia, a Abelhinha que Não Voava Sozinha</li>
+   <li><span>026</span>Fred, o Papagaio que Aprendeu Palavras Bonitas</li>
+   <li><span>027</span>Caco, o Cachorrinho que Cuidou da Planta</li>
+   <li><span>029</span>Pinha, a Passarinha que Não Se Preocupava</li>
+   <li><span>030</span>Lino, o Leitãozinho que Ajudou a Vizinha</li>
+   <li><span>…</span>e mais de 990 histórias</li>
+  </ul>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Para quem é</h2>
+  <div class="quem">
+   <div class="card"><div class="emoji">👨‍👩‍👧</div><h3>Pais e mães</h3><p class="sub">Um momento de devocional em família, antes de dormir ou no café da manhã.</p></div>
+   <div class="card"><div class="emoji">👵</div><h3>Avós</h3><p class="sub">Um jeito carinhoso de passar a fé para os netos.</p></div>
+   <div class="card"><div class="emoji">⛪</div><h3>Ministério infantil</h3><p class="sub">Histórias prontas para a escola bíblica e o culto infantil.</p></div>
+   <div class="card"><div class="emoji">🏫</div><h3>Educadores</h3><p class="sub">Valores como respeito, honestidade e gratidão em sala de aula.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="oferta" id="oferta">
+ <div class="wrap">
+  <h2>Leve a coleção completa hoje</h2>
+  <div class="box">
+   <img src="img/kit.webp" alt="Coleção 1001 Parábolas Kids com bônus" loading="lazy">
+   <ul class="lista">
+    <li>1001 Parábolas Kids – 10 volumes ilustrados</li>
+    <li>Versículo, lição, perguntas, missão e oração em cada parábola</li>
+    <li>Bônus: Histórias da Bíblia Kids – Antigo Testamento</li>
+    <li>Bônus: Histórias da Bíblia Kids – Novo Testamento</li>
+    <li>PDF para celular, tablet ou impressão</li>
+    <li>Acesso imediato e para sempre</li>
+   </ul>
+   <div class="preco"><small>R$</small> 27</div>
+   <div class="parc">pagamento único, sem mensalidade</div>
+   <a class="btn" href="https://pay.kiwify.com.br/zcIIY0Q" id="comprar">QUERO MINHA COLEÇÃO AGORA<small>Pix ou cartão · acesso imediato</small></a>
+   <p class="pagamentos">🔒 Compra segura pela Kiwify</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="garantia">
+   <div class="selo-g">7<span>DIAS</span></div>
+   <div>
+    <h3>Garantia de 7 dias</h3>
+    <p class="sub" style="margin-top:6px">Leia as histórias com seu filho. Se não gostar, é só pedir o reembolso em até 7 dias pela própria Kiwify e devolvemos 100% do valor, sem perguntas.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section style="background:#fff">
+ <div class="wrap">
+  <h2>Perguntas frequentes</h2>
+  <div class="faq">
+   <details><summary>Como eu recebo o material?</summary><p>Logo após a confirmação do pagamento, você recebe no seu e-mail o acesso à área de membros, onde estão os 10 volumes e os 2 bônus em PDF para baixar.</p></details>
+   <details><summary>É livro físico?</summary><p>Não. É um material digital em PDF. Você pode ler no celular, no tablet ou no computador, e também imprimir as páginas que quiser.</p></details>
+   <details><summary>Para qual idade é indicado?</summary><p>Para crianças de 4 a 10 anos. Os menores ouvem a história lida por um adulto, e os maiores já conseguem ler sozinhos.</p></details>
+   <details><summary>Qual versão da Bíblia é usada nos versículos?</summary><p>A NTLH (Nova Tradução na Linguagem de Hoje), a versão mais fácil de entender para crianças.</p></details>
+   <details><summary>Posso usar no ministério infantil da igreja?</summary><p>Sim. As histórias são ótimas para a escola bíblica e o culto infantil.</p></details>
+   <details><summary>O pagamento é mensal?</summary><p>Não. É um pagamento único de R$ 27, por Pix ou cartão, e o acesso é para sempre.</p></details>
+  </div>
+  <div class="center" style="margin-top:30px"><a class="btn" href="#oferta">QUERO A COLEÇÃO COMPLETA<small>R$ 27 · pagamento único</small></a></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">1001 Parábolas Kids · © Fé e Propósito · Lar Abençoado – Família Martin<br>Este site não é afiliado ao Facebook ou à Meta.</div>
+</footer>
+
+<div class="fixo"><a href="#oferta">QUERO A COLEÇÃO · R$ 27</a></div>
+</body>
+</html>
