@@ -48,7 +48,8 @@ section{padding:64px 0}
 .dor .card p{color:var(--suave);margin-top:8px}
 .emoji{font-size:34px}
 /* how */
-.how{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-top:30px}
+.how{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:20px}
+.how .partes{grid-template-columns:repeat(3,1fr)}
 .paginas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .paginas img{border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
 .partes{list-style:none;display:grid;gap:12px}
@@ -115,27 +116,23 @@ footer{padding:30px 0 90px;text-align:center;font-size:13px;color:var(--suave)}
  .dor,.quem{grid-template-columns:1fr}
  .garantia{flex-direction:column;text-align:center}
  .bonus .capas img{width:100%!important}
+ .how .partes{grid-template-columns:1fr}
  .btn{width:100%;font-size:18px;padding:16px 18px}
 }
 
-/* carrossel */
-.paginas.car,.galeria.car,.vols.car{display:block}
-.car{position:relative}
-.car-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 2px 14px}
-.car-track::-webkit-scrollbar{display:none}
-.car-track>*{flex:0 0 var(--w,100%);min-width:0;max-width:var(--w,100%);scroll-snap-align:center}
-.car-track img{width:100%;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
-.car-btn{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:none;background:#fff;color:var(--laranja2);font-size:24px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
-.car-btn.prev{left:-8px}.car-btn.next{right:-8px}
-.car-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
-.car-dots button{width:10px;height:10px;border-radius:50%;border:none;background:#E8D5C4;cursor:pointer;padding:0;transition:.25s}
-.car-dots button.on{background:var(--laranja2);width:26px;border-radius:6px}
-.car-hint{text-align:center;font-size:13px;color:var(--suave);margin-top:6px}
-.paginas.car{--w:82%}
-.galeria.car{--w:calc((100% - 42px)/4)}
-.galeria.car img{aspect-ratio:3/2;object-fit:cover}
-.vols.car{--w:calc((100% - 56px)/5)}
-.vols.car figure{text-align:center;font-size:14px;font-weight:700;color:var(--suave)}
+/* carrossel automático (marquee) */
+.car{position:relative;overflow:hidden;margin-top:26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.paginas.car,.galeria.car,.vols.car,.bonush.car{display:block}
+.mq{display:flex;gap:16px;width:max-content;animation:mq var(--dur,60s) linear infinite;padding:8px 0 18px}
+.car:hover .mq,.car.hold .mq{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq>*{flex:0 0 auto}
+.paginas .mq>img,.bonush .mq>img{width:260px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.galeria .mq>img{width:300px;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.vols .mq>figure{width:170px;text-align:center;font-size:14px;font-weight:700;color:var(--suave)}
+.vols .mq img{border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);margin-bottom:8px}
+@media(max-width:520px){.paginas .mq>img,.bonush .mq>img{width:210px}.galeria .mq>img{width:240px}.vols .mq>figure{width:130px}}
+@media (prefers-reduced-motion:reduce){.mq{animation-duration:240s}}
 /* botao com brilho e balanço */
 .btn{position:relative;overflow:hidden;animation:pulse 1.6s ease-in-out infinite,wiggle 5s ease-in-out infinite}
 .btn:after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite}
@@ -188,9 +185,21 @@ footer{padding:30px 0 90px;text-align:center;font-size:13px;color:var(--suave)}
   <h2>Como funciona cada parábola</h2>
   <p class="sub center">Duas páginas, poucos minutos, uma lição para a vida inteira.</p>
   <div class="how">
-   <div class="paginas car" data-auto="3500">
-    <img src="img/pagina-historia.jpg" alt="Página de exemplo com a história ilustrada" loading="lazy">
-    <img src="img/pagina-atividades.jpg" alt="Página de exemplo com versículo, lição, perguntas, missão e oração" loading="lazy">
+   <div class="paginas car" data-speed="70">
+    <img src="img/pagina-historia.jpg" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/pagina-atividades.jpg" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/h-pk01.webp" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/h-pk02.webp" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/h-pk03.webp" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/h-pk04.webp" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/h-pk05.webp" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/h-pk06.webp" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/h-pk07.webp" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/h-pk08.webp" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/h-pk09.webp" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/h-pk10.webp" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/h-pk11.webp" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
+    <img src="img/h-pk12.webp" alt="Parábola ilustrada do 1001 Parábolas Kids" loading="lazy" width="560" height="793">
    </div>
    <ul class="partes">
     <li><b>📖 História:</b> um bichinho vive uma situação do dia a dia e aprende uma lição.</li>
@@ -208,7 +217,7 @@ footer{padding:30px 0 90px;text-align:center;font-size:13px;color:var(--suave)}
  <div class="wrap">
   <h2>Ilustrações que as crianças amam</h2>
   <p class="sub center">Cada parábola tem um desenho colorido do personagem da história.</p>
-  <div class="galeria car" data-auto="2800">
+  <div class="galeria car" data-speed="45">
    <img src="img/ilustra1.jpg" alt="Ilustração da girafinha Gigi" loading="lazy">
    <img src="img/ilustra2.jpg" alt="Ilustração do esquilo Nino" loading="lazy">
    <img src="img/ilustra3.jpg" alt="Ilustração do leãozinho" loading="lazy">
@@ -225,7 +234,7 @@ footer{padding:30px 0 90px;text-align:center;font-size:13px;color:var(--suave)}
  <div class="wrap">
   <h2>O que você recebe</h2>
   <p class="sub center">10 volumes com 100 parábolas cada: dá para ter uma história nova todos os dias por quase 3 anos.</p>
-  <div class="vols car" data-auto="3000">
+  <div class="vols car" data-speed="40">
    <figure><img src="img/vol01.jpg" alt="Volume 1" loading="lazy">Volume 1</figure>
    <figure><img src="img/vol02.jpg" alt="Volume 2" loading="lazy">Volume 2</figure>
    <figure><img src="img/vol03.jpg" alt="Volume 3" loading="lazy">Volume 3</figure>
@@ -245,6 +254,29 @@ footer{padding:30px 0 90px;text-align:center;font-size:13px;color:var(--suave)}
     <h3>Histórias da Bíblia Kids: Antigo e Novo Testamento</h3>
     <p class="sub" style="margin-top:8px">Mais de 150 grandes histórias da Bíblia, como a Criação, Noé, Davi e Golias, o nascimento e os milagres de Jesus, contadas para crianças, no mesmo formato com versículo, perguntas e oração.</p>
    </div>
+  </div>
+
+  <h3 class="center" style="margin:40px 0 6px">Algumas histórias da Bíblia que vêm no bônus</h3>
+  <p class="sub center" style="font-size:16px">A Criação, Noé, Moisés, Davi, o nascimento de Jesus e muito mais.</p>
+  <div class="bonush car" data-speed="55">
+   <img src="img/h-at01.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-nt01.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-at02.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-nt02.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-at03.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-nt03.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-at04.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-nt04.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-at05.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-nt05.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-at06.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-nt06.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-at07.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-nt07.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-at08.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-nt08.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-at09.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
+   <img src="img/h-nt09.webp" alt="História da Bíblia Kids" loading="lazy" width="560" height="793">
   </div>
 
   <h3 class="center" style="margin-top:44px">Algumas das parábolas que seu filho vai conhecer</h3>
@@ -331,28 +363,14 @@ footer{padding:30px 0 90px;text-align:center;font-size:13px;color:var(--suave)}
 
 <script>
 document.querySelectorAll('.car').forEach(function(car){
- var items=[].slice.call(car.children);var track=document.createElement('div');track.className='car-track';
- items.forEach(function(i){track.appendChild(i)});car.appendChild(track);
- var prev=document.createElement('button');prev.className='car-btn prev';prev.setAttribute('aria-label','Anterior');prev.innerHTML='‹';
- var next=document.createElement('button');next.className='car-btn next';next.setAttribute('aria-label','Próximo');next.innerHTML='›';
- car.appendChild(prev);car.appendChild(next);
- var dots=document.createElement('div');dots.className='car-dots';car.appendChild(dots);
- var hint=document.createElement('p');hint.className='car-hint';hint.textContent='👉 arraste para o lado para ver mais';car.appendChild(hint);
- function step(){return items[0].getBoundingClientRect().width+14}
- function perView(){return Math.max(1,Math.round(track.clientWidth/step()))}
- function pages(){return Math.max(1,items.length-perView()+1)}
- function cur(){return Math.round(track.scrollLeft/step())}
- function go(i){var n=pages();i=(i+n)%n;track.scrollTo({left:i*step(),behavior:'smooth'})}
- function draw(){var n=pages();if(dots.children.length!==n){dots.innerHTML='';for(var k=0;k<n;k++){var b=document.createElement('button');b.setAttribute('aria-label','Ir para '+(k+1));(function(k){b.onclick=function(){go(k);hold()}})(k);dots.appendChild(b)}}
-  [].forEach.call(dots.children,function(b,k){b.classList.toggle('on',k===Math.min(cur(),n-1))})}
- prev.onclick=function(){go(cur()-1);hold()};next.onclick=function(){go(cur()+1);hold()};
- track.addEventListener('scroll',function(){window.requestAnimationFrame(draw)},{passive:true});
- window.addEventListener('resize',draw);draw();
- var t,ms=+car.dataset.auto||3000,paused=false;
- function hold(){paused=true;clearTimeout(t);t=setTimeout(function(){paused=false},8000)}
- track.addEventListener('touchstart',hold,{passive:true});track.addEventListener('mousedown',hold);
- setInterval(function(){if(!paused&&!document.hidden&&isVis())go(cur()+1)},ms);
- function isVis(){var r=car.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}
+ var kids=[].slice.call(car.children);var t=document.createElement('div');t.className='mq';
+ kids.forEach(function(k){t.appendChild(k)});kids.forEach(function(k){var c=k.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c)});
+ car.appendChild(t);
+ var pxps=+car.dataset.speed||50;
+ function setDur(){t.style.setProperty('--dur',(t.scrollWidth/2/pxps)+'s')}
+ setDur();window.addEventListener('load',setDur);window.addEventListener('resize',setDur);
+ car.addEventListener('touchstart',function(){car.classList.add('hold')},{passive:true});
+ car.addEventListener('touchend',function(){car.classList.remove('hold')});
 });
 </script>
 </body>
