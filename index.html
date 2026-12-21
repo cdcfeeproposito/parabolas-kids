@@ -8,7 +8,10 @@
 <meta property="og:title" content="1001 Parábolas Kids – Coleção Completa">
 <meta property="og:description" content="Uma história bíblica por dia para ensinar valores aos seus filhos. 10 volumes + 2 bônus.">
 <meta property="og:image" content="img/capa.webp">
-<!--PIXEL-->
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2895700574162213');fbq('track','PageView');fbq('track','ViewContent',{content_name:'1001 Parabolas Kids',value:27,currency:'BRL'});</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2895700574162213&ev=PageView&noscript=1"/></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -114,6 +117,35 @@ footer{padding:30px 0 90px;text-align:center;font-size:13px;color:var(--suave)}
  .bonus .capas img{width:120px}
  .btn{width:100%;font-size:18px;padding:16px 18px}
 }
+
+/* carrossel */
+.paginas.car,.galeria.car,.vols.car{display:block}
+.car{position:relative}
+.car-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 2px 14px}
+.car-track::-webkit-scrollbar{display:none}
+.car-track>*{flex:0 0 var(--w,100%);min-width:0;max-width:var(--w,100%);scroll-snap-align:center}
+.car-track img{width:100%;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.car-btn{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:none;background:#fff;color:var(--laranja2);font-size:24px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
+.car-btn.prev{left:-8px}.car-btn.next{right:-8px}
+.car-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.car-dots button{width:10px;height:10px;border-radius:50%;border:none;background:#E8D5C4;cursor:pointer;padding:0;transition:.25s}
+.car-dots button.on{background:var(--laranja2);width:26px;border-radius:6px}
+.car-hint{text-align:center;font-size:13px;color:var(--suave);margin-top:6px}
+.paginas.car{--w:82%}
+.galeria.car{--w:calc((100% - 42px)/4)}
+.galeria.car img{aspect-ratio:3/2;object-fit:cover}
+.vols.car{--w:calc((100% - 56px)/5)}
+.vols.car figure{text-align:center;font-size:14px;font-weight:700;color:var(--suave)}
+/* botao com brilho e balanço */
+.btn{position:relative;overflow:hidden;animation:pulse 1.6s ease-in-out infinite,wiggle 5s ease-in-out infinite}
+.btn:after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%{left:-75%}60%,100%{left:130%}}
+@keyframes wiggle{0%,88%,100%{rotate:0deg}90%{rotate:-2deg}92%{rotate:2deg}94%{rotate:-2deg}96%{rotate:1deg}}
+.fixo a{position:relative;overflow:hidden;animation:pulse 1.6s ease-in-out infinite}
+.fixo a:after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite}
+@media(max-width:860px){.galeria.car{--w:calc((100% - 14px)/2)}.vols.car{--w:calc((100% - 28px)/3)}.car-btn{display:none}}
+@media(max-width:520px){.galeria.car{--w:80%}.vols.car{--w:42%}.paginas.car{--w:88%}}
+@media (prefers-reduced-motion:reduce){.btn,.btn:after,.fixo a,.fixo a:after{animation:none}}
 </style>
 </head>
 <body>
@@ -153,7 +185,7 @@ footer{padding:30px 0 90px;text-align:center;font-size:13px;color:var(--suave)}
   <h2>Como funciona cada parábola</h2>
   <p class="sub center">Duas páginas, poucos minutos, uma lição para a vida inteira.</p>
   <div class="how">
-   <div class="paginas">
+   <div class="paginas car" data-auto="3500">
     <img src="img/pagina-historia.jpg" alt="Página de exemplo com a história ilustrada" loading="lazy">
     <img src="img/pagina-atividades.jpg" alt="Página de exemplo com versículo, lição, perguntas, missão e oração" loading="lazy">
    </div>
@@ -173,7 +205,7 @@ footer{padding:30px 0 90px;text-align:center;font-size:13px;color:var(--suave)}
  <div class="wrap">
   <h2>Ilustrações que as crianças amam</h2>
   <p class="sub center">Cada parábola tem um desenho colorido do personagem da história.</p>
-  <div class="galeria">
+  <div class="galeria car" data-auto="2800">
    <img src="img/ilustra1.jpg" alt="Ilustração da girafinha Gigi" loading="lazy">
    <img src="img/ilustra2.jpg" alt="Ilustração do esquilo Nino" loading="lazy">
    <img src="img/ilustra3.jpg" alt="Ilustração do leãozinho" loading="lazy">
@@ -190,7 +222,7 @@ footer{padding:30px 0 90px;text-align:center;font-size:13px;color:var(--suave)}
  <div class="wrap">
   <h2>O que você recebe</h2>
   <p class="sub center">10 volumes com 100 parábolas cada: dá para ter uma história nova todos os dias por quase 3 anos.</p>
-  <div class="vols">
+  <div class="vols car" data-auto="3000">
    <figure><img src="img/vol01.jpg" alt="Volume 1" loading="lazy">Volume 1</figure>
    <figure><img src="img/vol02.jpg" alt="Volume 2" loading="lazy">Volume 2</figure>
    <figure><img src="img/vol03.jpg" alt="Volume 3" loading="lazy">Volume 3</figure>
@@ -293,5 +325,32 @@ footer{padding:30px 0 90px;text-align:center;font-size:13px;color:var(--suave)}
 </footer>
 
 <div class="fixo"><a href="#oferta">QUERO A COLEÇÃO · R$ 27</a></div>
+
+<script>
+document.querySelectorAll('.car').forEach(function(car){
+ var items=[].slice.call(car.children);var track=document.createElement('div');track.className='car-track';
+ items.forEach(function(i){track.appendChild(i)});car.appendChild(track);
+ var prev=document.createElement('button');prev.className='car-btn prev';prev.setAttribute('aria-label','Anterior');prev.innerHTML='‹';
+ var next=document.createElement('button');next.className='car-btn next';next.setAttribute('aria-label','Próximo');next.innerHTML='›';
+ car.appendChild(prev);car.appendChild(next);
+ var dots=document.createElement('div');dots.className='car-dots';car.appendChild(dots);
+ var hint=document.createElement('p');hint.className='car-hint';hint.textContent='👉 arraste para o lado para ver mais';car.appendChild(hint);
+ function step(){return items[0].getBoundingClientRect().width+14}
+ function perView(){return Math.max(1,Math.round(track.clientWidth/step()))}
+ function pages(){return Math.max(1,items.length-perView()+1)}
+ function cur(){return Math.round(track.scrollLeft/step())}
+ function go(i){var n=pages();i=(i+n)%n;track.scrollTo({left:i*step(),behavior:'smooth'})}
+ function draw(){var n=pages();if(dots.children.length!==n){dots.innerHTML='';for(var k=0;k<n;k++){var b=document.createElement('button');b.setAttribute('aria-label','Ir para '+(k+1));(function(k){b.onclick=function(){go(k);hold()}})(k);dots.appendChild(b)}}
+  [].forEach.call(dots.children,function(b,k){b.classList.toggle('on',k===Math.min(cur(),n-1))})}
+ prev.onclick=function(){go(cur()-1);hold()};next.onclick=function(){go(cur()+1);hold()};
+ track.addEventListener('scroll',function(){window.requestAnimationFrame(draw)},{passive:true});
+ window.addEventListener('resize',draw);draw();
+ var t,ms=+car.dataset.auto||3000,paused=false;
+ function hold(){paused=true;clearTimeout(t);t=setTimeout(function(){paused=false},8000)}
+ track.addEventListener('touchstart',hold,{passive:true});track.addEventListener('mousedown',hold);
+ setInterval(function(){if(!paused&&!document.hidden&&isVis())go(cur()+1)},ms);
+ function isVis(){var r=car.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}
+});
+</script>
 </body>
 </html>
